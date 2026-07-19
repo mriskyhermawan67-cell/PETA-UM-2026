@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PETA 2026 | Pesona Ta'aruf Araby</title>
+<meta name="description" content="Media informasi resmi PETA 2026 (Pesona Ta'aruf Araby) — HMD Sastra Arab. Esensi kegiatan, tema, filosofi lambang, dresscode, rundown, dan lokasi.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Marck+Script&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Cinzel', 'serif'],
+          serif: ['Cormorant Garamond', 'serif'],
+          script: ['Marck Script', 'cursive'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+        colors: {
+          deep: '#050302',
+          panel: '#120905',
+          panel2: '#241309',
+          line: '#42210f',
+          ivory: '#fdfaf6',
+          sand: '#c7a48b',
+          gold: '#f2b05e',
+          goldpale: '#f6d9a0',
+          golddeep: '#a8701f',
+          crimson: '#b82e1c',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --bg-deep:#050302; --bg-panel:#120905; --bg-panel2:#241309; --line:#42210f;
+    --text-light:#fdfaf6; --text-muted:#c7a48b; --accent-gold:#f2b05e;
+    --accent-gold-pale:#f6d9a0; --accent-gold-deep:#a8701f; --accent-crimson:#b82e1c;
+  }
+  html,body{ background:var(--bg-deep); color:var(--text-light); font-family:'Inter',sans-serif; }
+  ::selection{ background: rgba(242,176,94,.3); }
+
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-track{ background:var(--bg-deep); }
+  ::-webkit-scrollbar-thumb{ background:var(--line); border-radius:10px; }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--accent-gold); }
+
+  .imperial-gold-text{
+    background:linear-gradient(180deg,#fff8e7 0%,#f6d9a0 22%,#f2b05e 45%,#c8842f 65%,#a8701f 85%,#7a4e15 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));
+  }
+  @keyframes shimmerSweep{ 0%{background-position:-150% 0;} 100%{background-position:250% 0;} }
+  .shimmer-gold{
+    background-image:linear-gradient(100deg,#a8701f 20%,#f6d9a0 38%,#fffdf5 50%,#f6d9a0 62%,#a8701f 80%);
+    background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shimmerSweep 6s linear infinite;
+  }
+  .script-accent{ font-family:'Marck Script',cursive; color:var(--accent-gold-pale); text-shadow:0 0 10px rgba(242,176,94,.35), 0 2px 4px rgba(0,0,0,.6); }
+
+  .laurel-divider{ display:flex; align-items:center; gap:10px; color:var(--accent-gold); opacity:.75; }
+  .laurel-divider::before,.laurel-divider::after{ content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--line),transparent); }
+
+  .marble-surface{ position:relative; background-image:
+    radial-gradient(circle at 15% 20%, rgba(242,176,94,.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(184,46,28,.05) 0%, transparent 45%); }
+
+  .seal-badge{ background:radial-gradient(circle at 35% 30%,#d84c2f 0%,#8f1f10 55%,#5c1108 100%);
+    box-shadow:0 2px 8px rgba(0,0,0,.6), inset 0 1px 2px rgba(255,255,255,.25), inset 0 -3px 6px rgba(0,0,0,.4);
+    border:1px solid rgba(242,176,94,.5); }
+
+  .section-label{ position:relative; padding-bottom:10px; }
+  .section-label::after{ content:''; position:absolute; left:0; bottom:0; width:46px; height:2px; border-radius:2px;
+    background:linear-gradient(90deg,var(--accent-gold-pale),var(--accent-gold-deep)); box-shadow:0 0 8px rgba(242,176,94,.5); }
+  .section-label.center::after{ left:50%; transform:translateX(-50%); }
+
+  .glass-panel{ background:rgba(18,9,5,.72); border:1px solid rgba(66,33,15,.8); backdrop-filter:blur(10px); }
+
+  .card-hover{ transition:transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s, border-color .35s; }
+  .card-hover:hover{ transform:translateY(-6px); box-shadow:0 20px 45px rgba(0,0,0,.5), 0 0 0 1px rgba(242,176,94,.25); border-color:rgba(242,176,94,.5); }
+
+  #atmosphereCanvas{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.in > *{ animation:none; }
+
+  .nav-link{ position:relative; }
+  .nav-link::after{ content:''; position:absolute; left:0; right:0; bottom:-6px; height:1.5px; background:var(--accent-gold);
+    transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+  .nav-link:hover::after,.nav-link.active-link::after{ transform:scaleX(1); }
+  .nav-link.active-link{ color:var(--accent-gold); }
+
+  .tab-btn{ transition:all .3s; }
+  .tab-btn.active-tab{ background:var(--accent-gold); color:#0c0603; border-color:var(--accent-gold); }
+  .tab-btn:not(.active-tab){ background:#160b06; border-color:var(--line); color:var(--text-muted); }
+
+  .marquee-track{ display:flex; gap:2.5rem; animation:marquee 26s linear infinite; }
+  .marquee-track.reverse{ animation-direction:reverse; }
+  @keyframes marquee{ 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
+
+  .hero-orb{ position:absolute; border-radius:9999px; filter:blur(90px); pointer-events:none; transition:transform .3s ease-out; }
+
+  @keyframes floatY{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+  .float{ animation:floatY 5s ease-in-out infinite; }
+
+  .radar-sweep{ animation:spin 4s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+
+  /* =============== INTERACTIVE MAP =============== */
+  #petaMap{ background:#0a0503; z-index:1; }
+  .leaflet-container{ background:#0a0503; font-family:'Inter',sans-serif; }
+  .leaflet-popup-content-wrapper{ background:#120905; color:#fdfaf6; border:1px solid #42210f; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .leaflet-popup-content{ margin:12px 14px; font-size:12.5px; line-height:1.5; }
+  .leaflet-popup-content b{ color:#f2b05e; font-family:'Cinzel',serif; }
+  .leaflet-popup-tip{ background:#120905; border:1px solid #42210f; }
+  .leaflet-control-attribution{ display:none !important; }
+  .leaflet-control-zoom{ display:none; }
+
+  @keyframes pinPulse{ 0%{ box-shadow:0 0 0 0 rgba(242,176,94,.55);} 70%{ box-shadow:0 0 0 16px rgba(242,176,94,0);} 100%{ box-shadow:0 0 0 0 rgba(242,176,94,0);} }
+  .map-pin{ width:34px; height:34px; border-radius:50% 50% 50% 0; transform:rotate(45deg);
+    background:linear-gradient(135deg,#f6d9a0,#a8701f); display:flex; align-items:center; justify-content:center;
+    border:2px solid #fff8e7; animation:pinPulse 2.4s infinite; cursor:pointer; }
+  .map-pin i{ transform:rotate(-45deg); color:#2b1204; font-size:13px; }
+
+  .radar-fast{ animation-duration:.7s !important; }
+  @keyframes radarBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+  .radar-locking{ animation:radarBlink .5s ease-in-out infinite; color:var(--accent-gold) !important; }
+
+  /* =============== BUTTON PRESS: RIPPLE + SCALE =============== */
+  .btn-press{ position:relative; overflow:hidden; -webkit-tap-highlight-color:transparent; }
+  .btn-press, .tab-btn{ transform:translateZ(0); transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .3s, color .3s, border-color .3s, box-shadow .3s; }
+  .btn-press:active, .tab-btn:active{ transform:scale(.93); }
+  .ripple-el{ position:absolute; border-radius:50%; background:rgba(255,255,255,.5); transform:scale(0); opacity:.7;
+    animation:rippleAnim .55s ease-out forwards; pointer-events:none; }
+  @keyframes rippleAnim{ to{ transform:scale(2.6); opacity:0; } }
+  @keyframes popIn{ 0%{ transform:scale(.85); opacity:0; } 60%{ transform:scale(1.04); opacity:1;} 100%{ transform:scale(1); } }
+  .pop-in{ animation:popIn .4s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes checkSpin{ 0%{ transform:rotate(-90deg) scale(.4); opacity:0; } 100%{ transform:rotate(0) scale(1); opacity:1; } }
+  .check-spin{ animation:checkSpin .35s ease-out; }
+
+  /* =============== SCROLL PROGRESS BAR =============== */
+  #scrollProgress{ position:fixed; top:0; left:0; height:3px; width:0%; z-index:70;
+    background:linear-gradient(90deg,var(--accent-crimson),var(--accent-gold),var(--accent-gold-pale));
+    box-shadow:0 0 12px rgba(242,176,94,.6); transition:width .1s linear; }
+
+  /* =============== CURSOR SPOTLIGHT (desktop only) =============== */
+  #cursorGlow{ position:fixed; top:0; left:0; width:460px; height:460px; border-radius:9999px; z-index:2;
+    pointer-events:none; transform:translate(-50%,-50%); will-change:transform;
+    background:radial-gradient(circle, rgba(242,176,94,.10) 0%, rgba(184,46,28,.04) 45%, transparent 72%);
+    opacity:0; transition:opacity .4s; }
+  @media (hover:hover) and (pointer:fine){ #cursorGlow{ opacity:1; } }
+
+  /* =============== FILM GRAIN OVERLAY =============== */
+  #grainOverlay{ position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.035; mix-blend-mode:overlay; }
+
+  /* =============== 3D TILT CARDS =============== */
+  .card-hover{ transform-style:preserve-3d; will-change:transform; }
+  .card-hover .tilt-inner{ transform:translateZ(24px); }
+
+  /* =============== MAGNETIC BUTTONS =============== */
+  .magnetic{ will-change:transform; }
+
+  /* =============== REVEAL VARIETY =============== */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal.in{ opacity:1; transform:translateY(0) translateX(0) scale(1) rotate(0); }
+  .reveal-left{ opacity:0; transform:translateX(-46px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal-right{ opacity:0; transform:translateX(46px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal-scale{ opacity:0; transform:scale(.85) translateY(16px); transition:opacity .8s cubic-bezier(.34,1.4,.64,1), transform .8s cubic-bezier(.34,1.4,.64,1); }
+  .reveal-left.in, .reveal-right.in, .reveal-scale.in{ opacity:1; transform:translate(0,0) scale(1); }
+
+  /* =============== ORNAMENTAL DIVIDER =============== */
+  .ornament-divider{ display:flex; align-items:center; justify-content:center; gap:14px; margin:0 auto; max-width:340px; opacity:.8; }
+  .ornament-divider::before,.ornament-divider::after{ content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--line)); }
+  .ornament-divider::after{ background:linear-gradient(90deg,var(--line),transparent); }
+  .ornament-divider i{ color:var(--accent-gold); font-size:11px; animation:floatY 4s ease-in-out infinite; }
+
+  /* =============== BACK TO TOP =============== */
+  #backToTop{ position:fixed; bottom:24px; right:24px; z-index:55; width:52px; height:52px; opacity:0; pointer-events:none;
+    transform:translateY(16px) scale(.8); transition:opacity .35s, transform .35s; }
+  #backToTop.show{ opacity:1; pointer-events:auto; transform:translateY(0) scale(1); }
+  #backToTop svg{ position:absolute; inset:0; transform:rotate(-90deg); }
+
+  /* =============== COUNTDOWN PULSE =============== */
+  @keyframes cdBump{ 0%{ transform:scale(1); } 35%{ transform:scale(1.18); color:#fff8e7; } 100%{ transform:scale(1); } }
+  .cd-pulse{ animation:cdBump .45s ease-out; display:inline-block; }
+
+  /* =============== MOBILE MENU STAGGER =============== */
+  #mobileMenu .mobile-link{ opacity:0; transform:translateX(18px); transition:opacity .35s, transform .35s; }
+  #mobileMenu.open .mobile-link{ opacity:1; transform:translateX(0); }
+  #mobileMenu.open .mobile-link:nth-child(1){ transition-delay:.03s; }
+  #mobileMenu.open .mobile-link:nth-child(2){ transition-delay:.08s; }
+  #mobileMenu.open .mobile-link:nth-child(3){ transition-delay:.13s; }
+  #mobileMenu.open .mobile-link:nth-child(4){ transition-delay:.18s; }
+  #mobileMenu.open .mobile-link:nth-child(5){ transition-delay:.23s; }
+  #mobileMenu.open .mobile-link:nth-child(6){ transition-delay:.28s; }
+  #mobileMenu.open .mobile-link:nth-child(7){ transition-delay:.33s; }
+  #mobileMenu.open .mobile-link:nth-child(8){ transition-delay:.38s; }
+  #mobileMenu.open .mobile-link:nth-child(9){ transition-delay:.43s; }
+
+  /* =============== HERO TITLE MICRO-TILT =============== */
+  #heroTitleWrap{ transition:transform .25s cubic-bezier(.16,1,.3,1); will-change:transform; }
+</style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+<div id="scrollProgress"></div>
+<div id="cursorGlow"></div>
+<svg id="grainOverlay" xmlns="http://www.w3.org/2000/svg">
+  <filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#grainFilter)"/>
+</svg>
+
+<button id="backToTop" class="btn-press rounded-full bg-panel/90 border border-gold/40 backdrop-blur flex items-center justify-center text-gold shadow-lg">
+  <svg width="52" height="52" viewBox="0 0 52 52">
+    <circle cx="26" cy="26" r="23" stroke="rgba(66,33,15,.6)" stroke-width="3" fill="none"/>
+    <circle id="backToTopRing" cx="26" cy="26" r="23" stroke="#f2b05e" stroke-width="3" fill="none" stroke-linecap="round"
+      stroke-dasharray="144.5" stroke-dashoffset="144.5"/>
+  </svg>
+  <i class="fa-solid fa-arrow-up text-sm relative"></i>
+</button>
+
+<!-- ================= AMBIENT LIVE BACKGROUND ================= -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+  <div class="absolute inset-0 bg-gradient-to-b from-black via-[#0a0503] to-deep"></div>
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse 70% 45% at 50% 0%, rgba(246,217,160,.14) 0%, rgba(242,176,94,.06) 35%, transparent 70%);"></div>
+  <canvas id="atmosphereCanvas"></canvas>
+  <div class="hero-orb w-[520px] h-[520px] bg-gold/10 -top-40 -left-40" id="orb1"></div>
+  <div class="hero-orb w-[460px] h-[460px] bg-crimson/10 top-[40%] -right-40" id="orb2"></div>
+  <div class="hero-orb w-[420px] h-[420px] bg-goldpale/5 bottom-0 left-1/3" id="orb3"></div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<header id="siteNav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-8 py-4">
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <div class="w-10 h-10 rounded-full bg-white/5 border border-gold/60 flex items-center justify-center shadow-[0_0_14px_rgba(242,176,94,.35)] group-hover:shadow-[0_0_22px_rgba(242,176,94,.6)] transition-shadow">
+        <i class="fa-solid fa-compass text-gold text-sm"></i>
+      </div>
+      <span class="font-display font-black text-sm tracking-widest">PETA <span class="shimmer-gold">2026</span></span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8 font-mono text-[11px] uppercase tracking-widest text-sand">
+      <a href="#esensi" class="nav-link hover:text-gold">Esensi</a>
+      <a href="#tema" class="nav-link hover:text-gold">Tema</a>
+      <a href="#filosofi" class="nav-link hover:text-gold">Filosofi</a>
+      <a href="#dresscode" class="nav-link hover:text-gold">Dresscode</a>
+      <a href="#rundown" class="nav-link hover:text-gold">Rundown</a>
+      <a href="#lokasi" class="nav-link hover:text-gold">Lokasi</a>
+    </div>
+
+    <button id="menuBtn" class="btn-press lg:hidden w-10 h-10 rounded-lg border border-line bg-panel/80 flex items-center justify-center text-gold">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="lg:hidden hidden glass-panel mx-4 mt-2 rounded-2xl p-5 flex flex-col gap-4 font-mono text-xs uppercase tracking-widest text-sand">
+    <a href="#esensi" class="mobile-link hover:text-gold">01 · Esensi</a>
+    <a href="#tema" class="mobile-link hover:text-gold">02 · Tema</a>
+    <a href="#filosofi" class="mobile-link hover:text-gold">03 · Filosofi</a>
+    <a href="#dresscode" class="mobile-link hover:text-gold">04 · Dresscode</a>
+    <a href="#logistik" class="mobile-link hover:text-gold">05 · Logistik</a>
+    <a href="#etik" class="mobile-link hover:text-gold">06 · Kode Etik</a>
+    <a href="#rundown" class="mobile-link hover:text-gold">07 · Rundown</a>
+    <a href="#lokasi" class="mobile-link hover:text-gold">08 · Lokasi</a>
+    <a href="#mitra" class="mobile-link hover:text-gold">09 · Mitra</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="top" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-20 text-center">
+  <div class="inline-flex items-center gap-1.5 bg-crimson/15 border border-crimson/50 px-3.5 py-1.5 rounded-full font-mono text-[9px] uppercase tracking-widest mb-6 reveal">
+    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-ping"></span>
+    Panduan Resmi Kegiatan
+  </div>
+
+  <div class="relative flex flex-col items-center reveal" id="heroTitleWrap">
+    <span class="script-accent text-xl sm:text-2xl relative z-10">Pesona Ta'aruf Araby</span>
+    <h1 class="font-display font-black text-6xl sm:text-8xl leading-[0.95] uppercase tracking-wide imperial-gold-text relative z-10 mt-2">
+      PETA 2026
+    </h1>
+  </div>
+
+  <p class="text-sand font-body leading-relaxed max-w-xl mt-6 reveal">
+    Wadah penempaan mental, intelektualitas berpikir, dan kebersamaan bagi para ksatria sastrawan muda
+    <strong class="text-gold">Sastra Arab</strong> angkatan 2026 — diselenggarakan oleh HMD Sastra Arab.
+  </p>
+
+  <div class="laurel-divider w-full max-w-xs my-5 reveal"><i class="fa-solid fa-shield-halved text-xs"></i></div>
+  <p class="font-serif italic text-goldpale/90 text-lg tracking-wide reveal">"Vini, Vici, Lillah."</p>
+
+  <!-- Countdown -->
+  <div class="w-full max-w-md mt-10 glass-panel marble-surface rounded-2xl p-4 sm:p-5 reveal">
+    <div class="flex items-center justify-between mb-3 border-b border-line/60 pb-2">
+      <span class="font-mono text-[9px] text-gold uppercase tracking-widest font-extrabold flex items-center gap-1.5">
+        <i class="fa-solid fa-satellite-dish animate-pulse"></i> Hitung Mundur
+      </span>
+      <span class="text-[9px] font-mono text-sand tracking-wider">HARI H · 11 SEP 2026</span>
+    </div>
+    <div class="grid grid-cols-4 gap-2 text-center">
+      <div class="bg-panel border border-line rounded-xl py-3"><span class="block font-mono text-2xl text-gold font-black" id="cdDays">00</span><span class="text-[9px] font-mono text-sand uppercase">Hari</span></div>
+      <div class="bg-panel border border-line rounded-xl py-3"><span class="block font-mono text-2xl text-gold font-black" id="cdHours">00</span><span class="text-[9px] font-mono text-sand uppercase">Jam</span></div>
+      <div class="bg-panel border border-line rounded-xl py-3"><span class="block font-mono text-2xl text-gold font-black" id="cdMins">00</span><span class="text-[9px] font-mono text-sand uppercase">Menit</span></div>
+      <div class="bg-panel border border-crimson/40 rounded-xl py-3"><span class="block font-mono text-2xl text-gold font-black" id="cdSecs">00</span><span class="text-[9px] font-mono text-sand uppercase">Detik</span></div>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-4 mt-10 reveal">
+    <a href="#esensi" class="btn-press magnetic px-8 py-4 bg-crimson hover:bg-gold text-white hover:text-[#0c0603] font-bold rounded-2xl transition-all shadow-lg shadow-crimson/25 font-mono text-xs uppercase tracking-widest">
+      <i class="fa-solid fa-book-open mr-2"></i>Baca Panduan
+    </a>
+    <a href="#rundown" class="btn-press magnetic px-8 py-4 bg-white/5 hover:bg-white/10 border border-line hover:border-gold/50 rounded-2xl font-mono text-xs uppercase tracking-widest transition-all">
+      Lihat Rundown
+    </a>
+  </div>
+
+  <a href="#esensi" class="mt-16 text-sand/60 hover:text-gold transition-colors float">
+    <i class="fa-solid fa-chevron-down text-lg"></i>
+  </a>
+</section>
+
+<!-- ================= ESENSI ================= -->
+<section id="esensi" class="relative z-10 max-w-6xl mx-auto px-6 py-24">
+  <div class="grid lg:grid-cols-2 gap-12 items-start">
+    <div class="reveal-left">
+      <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">01 · Esensi Kegiatan</span>
+      <h2 class="section-label font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 mb-6">
+        Pengertian <span class="text-gold">PETA 2026</span>
+      </h2>
+      <div class="space-y-4 text-sand leading-relaxed font-serif text-lg">
+        <p><strong class="text-ivory">PETA 2026</strong> (Pesona Ta'aruf Araby) adalah wadah penempaan mental, intelektualitas berpikir, dan pengembangan kebersamaan bagi para ksatria sastrawan muda Sastra Arab 2026.</p>
+        <p>Sesuai esensinya, <strong class="text-ivory">PETA</strong> dilambangkan sebagai rujukan kompas penunjuk jalan agar ksatria sastrawan baru tidak tersesat dalam lautan dunia akademik.</p>
+      </div>
+    </div>
+    <div class="space-y-4 reveal-right">
+      <div class="glass-panel card-hover p-5 rounded-2xl flex gap-4 items-center">
+        <div class="w-12 h-12 rounded-xl bg-crimson/15 border border-crimson/40 flex items-center justify-center text-gold text-lg flex-shrink-0"><i class="fa-solid fa-compass"></i></div>
+        <div><h4 class="font-display font-bold text-white">Navigasi Karakter</h4><p class="text-sm text-sand mt-1">Membantu ksatria bahasa menyatukan komitmen perjuangan mulia.</p></div>
+      </div>
+      <div class="glass-panel card-hover p-5 rounded-2xl flex gap-4 items-center">
+        <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold text-lg flex-shrink-0"><i class="fa-solid fa-users"></i></div>
+        <div><h4 class="font-display font-bold text-white">Keakraban Angkatan</h4><p class="text-sm text-sand mt-1">Mempererat ukhuwah luhur bagaikan saudara semuslim seiman.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider reveal"><i class="fa-solid fa-gem"></i></div>
+
+<!-- ================= TEMA ================= -->
+<section id="tema" class="relative z-10 max-w-6xl mx-auto px-6 py-24">
+  <div class="text-center mb-14 reveal">
+    <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">02 · Makna Tema</span>
+    <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 inline-block">
+      Tema Utama <span class="text-gold">PETA 2026</span>
+    </h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="glass-panel card-hover border-l-4 border-l-crimson rounded-r-2xl rounded-l-lg p-7 reveal-left">
+      <span class="font-mono text-[9px] text-crimson uppercase tracking-widest block mb-2 font-bold">Bagian I</span>
+      <h3 class="font-display font-bold text-xl text-white mb-2">"Menembus Mimpi"</h3>
+      <p class="text-sand leading-relaxed">Mendorong ksatria arab baru untuk berani keluar dari lingkaran kenyamanan, berinovasi melampaui keraguan pribadi.</p>
+    </div>
+    <div class="glass-panel card-hover border-l-4 border-l-gold rounded-r-2xl rounded-l-lg p-7 reveal-right">
+      <span class="font-mono text-[9px] text-gold uppercase tracking-widest block mb-2 font-bold">Bagian II</span>
+      <h3 class="font-display font-bold text-xl text-white mb-2">"Tegakkan Disiplin Juang"</h3>
+      <p class="text-sand leading-relaxed">Menanamkan prinsip tanggung jawab tinggi terhadap waktu, komitmen ketaatan instruksi, dan kehormatan korps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FILOSOFI (interactive) ================= -->
+<section id="filosofi" class="relative z-10 max-w-4xl mx-auto px-6 py-24 text-center">
+  <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold reveal">03 · Makna Logo</span>
+  <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 mb-10 inline-block reveal">
+    Logo & <span class="text-gold">Filosofinya</span>
+  </h2>
+
+  <div class="flex flex-col items-center gap-6 reveal-scale">
+    <div id="logoWrapper" class="w-36 h-36 sm:w-44 sm:h-44 bg-white/5 backdrop-blur border-2 border-gold/60 rounded-full flex items-center justify-center shadow-[0_0_25px_rgba(242,176,94,.25)] transition-all duration-500">
+      <i class="fa-solid fa-shield-halved text-5xl text-gold" id="logoIcon"></i>
+    </div>
+
+    <div class="flex gap-2 flex-wrap justify-center" id="filosofiButtons"></div>
+
+    <div class="glass-panel p-6 rounded-2xl w-full max-w-lg text-left">
+      <h4 class="font-display font-bold text-gold uppercase mb-2" id="filoTitle">Pilih Unsur Logo</h4>
+      <p class="text-sand leading-relaxed" id="filoText">Ketuk salah satu komponen di atas untuk membongkar makna yang terpendam.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider reveal"><i class="fa-solid fa-feather-pointed"></i></div>
+
+<!-- ================= DRESSCODE ================= -->
+<section id="dresscode" class="relative z-10 max-w-5xl mx-auto px-6 py-24">
+  <div class="text-center mb-10 reveal">
+    <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">04 · Uniform Standard</span>
+    <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 inline-block">
+      Dresscode <span class="text-gold">Harian</span>
+    </h2>
+  </div>
+
+  <div class="flex gap-2 justify-center flex-wrap mb-8 reveal" id="dressDaySelector">
+    <button class="tab-btn active-tab px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Senin">Senin</button>
+    <button class="tab-btn px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Selasa">Selasa</button>
+    <button class="tab-btn px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Rabu">Rabu</button>
+    <button class="tab-btn px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Kamis">Kamis</button>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="dressGrid"></div>
+</section>
+
+<!-- ================= LOGISTIK ================= -->
+<section id="logistik" class="relative z-10 max-w-5xl mx-auto px-6 py-24">
+  <div class="text-center mb-10 reveal">
+    <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">05 · Logistical Checklist</span>
+    <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 inline-block">
+      Barang & <span class="text-gold">Logistik</span>
+    </h2>
+    <p class="text-sand mt-4 max-w-xl mx-auto">Centang setiap perlengkapan yang sudah kamu siapkan — progres tersimpan otomatis di perangkatmu.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-8 items-start">
+    <div class="space-y-3">
+      <h3 class="font-mono text-xs uppercase tracking-widest text-sand mb-2"><i class="fa-solid fa-user mr-1.5"></i>Perlengkapan Pribadi</h3>
+      <div id="logistikPribadi" class="space-y-2"></div>
+    </div>
+    <div class="space-y-3">
+      <h3 class="font-mono text-xs uppercase tracking-widest text-sand mb-2"><i class="fa-solid fa-people-group mr-1.5"></i>Perlengkapan Kelompok</h3>
+      <div id="logistikKelompok" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <div class="glass-panel rounded-2xl p-5 mt-8 flex items-center gap-5 reveal">
+    <svg width="64" height="64" viewBox="0 0 80 80" class="flex-shrink-0">
+      <circle cx="40" cy="40" r="34" stroke="#42210f" stroke-width="8" fill="none"/>
+      <circle id="logisticRing" cx="40" cy="40" r="34" stroke="#f2b05e" stroke-width="8" fill="none" stroke-linecap="round"
+        stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .5s;"/>
+    </svg>
+    <div>
+      <span class="block font-display font-black text-2xl text-gold" id="logisticPercent">0%</span>
+      <span class="text-sand text-sm font-mono" id="logisticRatio">0 / 0 Terpenuhi</span>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider reveal"><i class="fa-solid fa-scale-balanced"></i></div>
+
+<!-- ================= KODE ETIK ================= -->
+<section id="etik" class="relative z-10 max-w-6xl mx-auto px-6 py-24">
+  <div class="text-center mb-10 reveal">
+    <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">06 · Kode Etik Kedisiplinan</span>
+    <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 inline-block">
+      Rules & <span class="text-gold">Punishments</span>
+    </h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="rulesGrid"></div>
+</section>
+
+<!-- ================= RUNDOWN ================= -->
+<section id="rundown" class="relative z-10 max-w-4xl mx-auto px-6 py-24">
+  <div class="text-center mb-10 reveal">
+    <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">07 · Lini Masa Kegiatan</span>
+    <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 inline-block">
+      Rundown <span class="text-gold">Kegiatan</span>
+    </h2>
+  </div>
+
+  <div class="flex gap-2 justify-center flex-wrap mb-10 reveal" id="rundownDaySelector">
+    <button class="tab-btn active-tab px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Senin">Senin</button>
+    <button class="tab-btn px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Selasa">Selasa</button>
+    <button class="tab-btn px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Rabu">Rabu</button>
+    <button class="tab-btn px-5 py-2 border rounded-full font-mono text-xs uppercase tracking-wider" data-day="Kamis">Kamis</button>
+  </div>
+
+  <div class="relative pl-8 border-l border-line ml-2 space-y-6" id="rundownTimeline"></div>
+</section>
+
+<div class="ornament-divider reveal"><i class="fa-solid fa-compass"></i></div>
+
+<!-- ================= LOKASI ================= -->
+<section id="lokasi" class="relative z-10 max-w-6xl mx-auto px-6 py-24">
+  <div class="text-center mb-14 reveal">
+    <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">08 · Landing Zone</span>
+    <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 inline-block">
+      Lokasi & <span class="text-gold">Navigasi</span>
+    </h2>
+  </div>
+
+  <div class="grid lg:grid-cols-5 gap-8 items-start">
+
+    <!-- Panel Radar & Info -->
+    <div class="lg:col-span-2 flex flex-col items-center gap-5 reveal-left">
+      <div class="relative w-52 h-52 bg-panel border border-line rounded-full overflow-hidden flex items-center justify-center shadow-inner flex-shrink-0">
+        <div class="absolute inset-0 bg-gradient-radial from-crimson/10 via-transparent to-transparent"></div>
+        <div class="absolute w-full h-full border border-gold/25 rounded-full animate-ping"></div>
+        <div class="absolute w-1.5 h-1.5 bg-crimson rounded-full shadow-[0_0_8px_rgba(184,46,28,.8)]"></div>
+        <div class="absolute border-t border-r border-gold/30 w-[85%] h-[85%] rounded-full radar-sweep" id="radarSweepEl"></div>
+        <i class="fa-solid fa-map-location-dot text-3xl text-gold/70 relative z-10"></i>
+        <span class="absolute bottom-4 font-mono text-[9px] text-gold uppercase tracking-widest" id="radarStatus">Sweeping Data...</span>
+      </div>
+
+      <button id="btnLacak" class="btn-press w-full inline-flex items-center justify-center gap-2 bg-gold text-[#0c0603] font-mono text-xs uppercase font-bold tracking-widest px-6 py-3.5 rounded-full shadow-md hover:brightness-110">
+        <i class="fa-solid fa-satellite-dish" id="lacakIcon"></i> <span id="lacakLabel">Lacak Titik Kumpul</span>
+      </button>
+
+      <div class="w-full space-y-3">
+        <div class="glass-panel p-4 rounded-xl">
+          <span class="font-mono text-[9px] text-gold uppercase block">Zona Pangkalan Utama</span>
+          <p class="text-ivory font-bold mt-1">Bumi Perkemahan Mandalawangi, Jawa Barat</p>
+        </div>
+        <div class="glass-panel p-4 rounded-xl flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="font-mono text-[9px] text-sand uppercase block">Koordinat Satelit</span>
+            <p class="text-sand font-mono text-sm mt-1 truncate">6°47'11.4"S 107°00'15.5"E</p>
+          </div>
+          <button id="btnCopyCoord" title="Salin koordinat" class="btn-press flex-shrink-0 w-9 h-9 rounded-lg border border-line hover:border-gold/60 text-sand hover:text-gold flex items-center justify-center">
+            <i class="fa-solid fa-copy" id="copyIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <a href="https://maps.google.com/?q=-6.7865,107.0043" target="_blank" rel="noopener"
+        class="btn-press w-full inline-flex items-center justify-center gap-2 bg-crimson hover:bg-gold text-white hover:text-[#0c0603] font-mono text-xs uppercase font-bold tracking-widest px-6 py-3.5 rounded-full shadow-md">
+        <i class="fa-solid fa-map-location-dot"></i> Buka Peta Navigasi
+      </a>
+    </div>
+
+    <!-- Peta interaktif -->
+    <div class="lg:col-span-3 reveal-right">
+      <div class="glass-panel rounded-2xl p-3 sm:p-4">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <span class="font-mono text-[9px] text-sand uppercase tracking-widest"><i class="fa-solid fa-signal text-gold mr-1.5"></i>Peta Taktis Langsung</span>
+          <div class="flex gap-1.5" id="mapStyleToggle">
+            <button data-style="dark" class="tab-btn active-tab px-3 py-1.5 rounded-full font-mono text-[9px] uppercase tracking-wider">Malam</button>
+            <button data-style="sat" class="tab-btn px-3 py-1.5 rounded-full font-mono text-[9px] uppercase tracking-wider">Satelit</button>
+          </div>
+        </div>
+
+        <div id="petaMap" class="w-full h-[320px] sm:h-[420px] rounded-xl overflow-hidden border border-line"></div>
+
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button id="btnFlyTo" class="btn-press flex-1 min-w-[150px] bg-panel2 border border-line hover:border-gold/50 text-sand hover:text-gold font-mono text-[10px] uppercase tracking-widest px-4 py-2.5 rounded-full">
+            <i class="fa-solid fa-crosshairs mr-1.5"></i>Fokus ke Buper
+          </button>
+          <button id="btnZoomIn" class="btn-press w-11 bg-panel2 border border-line hover:border-gold/50 text-sand hover:text-gold rounded-full"><i class="fa-solid fa-plus"></i></button>
+          <button id="btnZoomOut" class="btn-press w-11 bg-panel2 border border-line hover:border-gold/50 text-sand hover:text-gold rounded-full"><i class="fa-solid fa-minus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MITRA (Media Partner + Sponsor) ================= -->
+<section id="mitra" class="relative z-10 py-24 overflow-hidden">
+  <div class="text-center mb-10 reveal px-6">
+    <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold">09 · Kerja Sama</span>
+    <h2 class="section-label center font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 inline-block">
+      Media Partner & <span class="text-gold">Sponsor</span>
+    </h2>
+  </div>
+
+  <div class="space-y-4">
+    <div class="overflow-hidden">
+      <div class="marquee-track" id="marqueeMed"></div>
+    </div>
+    <div class="overflow-hidden">
+      <div class="marquee-track reverse" id="marqueeSponsor"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PENUTUP ================= -->
+<section id="penutup" class="relative z-10 max-w-2xl mx-auto px-6 py-24 text-center">
+  <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-extrabold reveal">Semboyan Juang</span>
+  <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-2 mb-4 reveal">
+    Sampai Jumpa di <span class="text-gold">Mandalawangi</span>
+  </h2>
+  <p class="text-sand leading-relaxed reveal">
+    Halaman ini adalah media informasi resmi PETA 2026 — memuat esensi kegiatan, tema, filosofi lambang, dresscode,
+    logistik, kode etik, rundown, dan lokasi kegiatan bagi seluruh ksatria sastrawan muda Sastra Arab angkatan 2026.
+  </p>
+  <p class="font-serif italic text-goldpale/90 text-lg tracking-wide mt-6 reveal">"Vini, Vici, Lillah."</p>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="relative z-10 border-t border-line/60 mt-10 py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sand text-sm">
+    <p class="font-mono text-[11px] uppercase tracking-widest">&copy; 2026 PETA · HMD Sastra Arab</p>
+    <div class="flex gap-6 font-mono text-[11px] uppercase tracking-widest">
+      <a href="#top" class="hover:text-gold transition-colors">Kembali ke Atas</a>
+      <a href="#lokasi" class="hover:text-gold transition-colors">Lokasi</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* =============== DATA =============== */
+const CONFIG = {
+  countdownTarget: "2026-09-11T07:00:00",
+  filosofi: [
+    { key:"pena", label:"Pena Taktis", title:"Pena & Gagang Cokelat", text:"Melambangkan ketajaman intelektualitas, literasi, serta gagasan ksatria bahasa dalam perjuangan akademik.", icon:"fa-feather-pointed", glow:"rgba(168,112,31,.55)", border:"#a8701f" },
+    { key:"sayap", label:"Sayap Emas", title:"Sepasang Sayap Emas", text:"Melambangkan kejayaan, perlindungan korps, keagungan mimpi, dan visi tinggi ksatria Sastra Arab.", icon:"fa-dove", glow:"rgba(242,176,94,.6)", border:"#f2b05e" },
+    { key:"biru", label:"Elemen Biru", title:"Lengkungan Elemen Biru", text:"Menggambarkan ketenangan, kedalaman berpikir, kreativitas tanpa batas, serta ukhuwah luhur yang damai.", icon:"fa-water", glow:"rgba(59,130,246,.6)", border:"#3b82f6" },
+    { key:"mata", label:"Mata Elang", title:"Sorot Mata Fokus", text:"Mewakili kesigapan, konsentrasi penuh, kewaspadaan tinggi, serta visi tajam menatap masa depan.", icon:"fa-eye", glow:"rgba(246,217,160,.5)", border:"#f6d9a0" }
+  ],
+  dresscodes: {
+    Senin: [
+      { part:"Atasan", icon:"fa-shirt", name:"Kemeja Putih Polos", desc:"Kemeja putih lengan panjang, bersih, rapi disetrika, dimasukkan ke celana hitam." },
+      { part:"Bawahan", icon:"fa-user-tie", name:"Celana Bahan Hitam", desc:"Celana bahan kain halus hitam potongan formal reguler (bukan jeans/ketat)." },
+      { part:"Aksesori", icon:"fa-ribbon", name:"Slayer Kuning Sastra", desc:"Slayer resmi PETA diikatkan melingkar rapi di lengan kanan atas." },
+      { part:"Alas Kaki", icon:"fa-shoe-prints", name:"Sepatu Pantofel Hitam", desc:"Sepatu kulit hitam formal mengkilap dipadukan kaos kaki hitam panjang." }
+    ],
+    Selasa: [
+      { part:"Atasan", icon:"fa-shirt", name:"Batik Kebudayaan", desc:"Kemeja batik lengan panjang sopan dengan corak kebudayaan nusantara." },
+      { part:"Bawahan", icon:"fa-user-tie", name:"Celana Bahan Cokelat Tua", desc:"Celana katun tebal halus berwarna cokelat tua atau gelap polos." },
+      { part:"Aksesori", icon:"fa-ribbon", name:"Slayer Pergelangan Kiri", desc:"Slayer resmi dililitkan rapi pada pergelangan tangan kiri." },
+      { part:"Alas Kaki", icon:"fa-shoe-prints", name:"Sepatu Kasual Kulit", desc:"Sepatu kasual kulit atau suede gelap dalam kondisi bersih tertutup." }
+    ],
+    Rabu: [
+      { part:"Atasan", icon:"fa-shirt", name:"Kaos Angkatan PETA Gurun", desc:"Kaos katun taktis tebal resmi angkatan warna khaki dengan lambang PETA." },
+      { part:"Bawahan", icon:"fa-user-tie", name:"Celana PDL Cargo Hitam", desc:"Celana kargo tebal hitam bermodel PDL dengan saku samping ripstop kokoh." },
+      { part:"Aksesori", icon:"fa-ribbon", name:"Slayer Ikat Kepala", desc:"Slayer dilipat melintang rapi dan diikatkan kuat di kepala gaya bandana." },
+      { part:"Alas Kaki", icon:"fa-shoe-prints", name:"Sepatu Gunung/Trekking", desc:"Sepatu tracker bersol gerigi tebal anti-selip untuk medan terjal basah." }
+    ],
+    Kamis: [
+      { part:"Atasan", icon:"fa-shirt", name:"Baju Koko Putih Polos", desc:"Kemeja koko muslim putih lengan panjang bersih berkerah shanghai rapi." },
+      { part:"Bawahan", icon:"fa-user-tie", name:"Celana Bahan Hitam", desc:"Celana bahan katun halus hitam formal untuk upacara inaugurasi." },
+      { part:"Aksesori", icon:"fa-ribbon", name:"Slayer Sorban Leher", desc:"Slayer dilipat segitiga lebar lalu dikalungkan anggun melingkari leher." },
+      { part:"Alas Kaki", icon:"fa-shoe-prints", name:"Sepatu Semiformal Hitam", desc:"Sepatu kasual kulit/semiformal hitam tertutup rapi." }
+    ]
+  },
+  logistik: {
+    pribadi: [
+      { id:"p01", name:"Bekal Air Minum (Min 10L)", desc:"Menjaga stamina dan hidrasi ksatria.", tag:"WAJIB" },
+      { id:"p02", name:"Obat Pribadi Khusus", desc:"Bagi yang mengidap asma, alergi dingin, dsb.", tag:"WAJIB" },
+      { id:"p03", name:"Buku Saku & Alat Tulis", desc:"Untuk mencatat semua materi penting dari pos.", tag:"UMUM" },
+      { id:"p04", name:"Jas Hujan / Ponco", desc:"Perlindungan primer jika terjadi hujan.", tag:"WAJIB" }
+    ],
+    kelompok: [
+      { id:"k01", name:"Tikar/Matras Ringan", desc:"Alas istirahat regu di alam terbuka.", tag:"WAJIB" },
+      { id:"k02", name:"Kotak P3K Lengkap", desc:"Antisipasi goresan ranting pohon atau kram otot.", tag:"VITAL" },
+      { id:"k03", name:"Kantong Sampah Besar", desc:"Wajib menjaga kebersihan pangkalan.", tag:"WAJIB" },
+      { id:"k04", name:"Kompas Bidik Komando", desc:"Penentu arah darurat jika sinyal padam.", tag:"VITAL" }
+    ]
+  },
+  rules: [
+    { tag:"WAKTU", title:"Keterlambatan", icon:"fa-hourglass-half", text:"Terlambat melebihi toleransi waktu 5 menit berakibat sanksi khusus." },
+    { tag:"ATRIBUT", title:"Atribut Tidak Sesuai", icon:"fa-shirt", text:"Kelalaian melengkapi kemeja harian atau slayer diganjar kartu merah." },
+    { tag:"SIKAP", title:"Ketidakpatuhan", icon:"fa-gavel", text:"Menolak arahan instruktur pimpinan berimbas penundaan kelulusan pelatihan." },
+    { tag:"KEBERSIHAN", title:"Sampah Tertinggal", icon:"fa-trash", text:"Meninggalkan sampah regu di area Buper wajib dibayar pembersihan blok terkait." },
+    { tag:"KRIMINAL", title:"Penyelundupan Barang", icon:"fa-skull-crossbones", text:"Membawa rokok, miras, atau senjata tajam memicu diskualifikasi paksa." },
+    { tag:"KOMUNIKASI", title:"Penyalahgunaan Gawai", icon:"fa-phone-slash", text:"Handphone hanya boleh diaktifkan saat ISHOMA. Di luar itu disita sementara." }
+  ],
+  rundowns: {
+    Senin: [
+      { time:"07:00 - 08:30", title:"Pendaftaran & Mobilisasi", text:"Registrasi ulang pasukan, pemeriksaan tas logistik, dan mobilisasi menuju Buper." },
+      { time:"08:30 - 11:30", title:"Apel Pembukaan Akbar", text:"Upacara serah terima bendera komando, sumpah ksatria bahasa, dan orientasi." },
+      { time:"11:30 - 13:00", title:"Sesi ISHOMA Mandiri", text:"Istirahat, sholat berjamaah di mushola utama, dan makan siang logistik pribadi." },
+      { time:"13:00 - 16:00", title:"Ta'aruf Akbar & Pemetaan", text:"Pengenalan seluruh instruktur, pembagian aliansi regu, dan latihan yel-yel." },
+      { time:"16:00 - 17:30", title:"Apel Sore Taktis", text:"Konsolidasi hasil orientasi hari pertama dan pembagian arahan esok." }
+    ],
+    Selasa: [
+      { time:"06:00 - 07:30", title:"Senam Peta & Pembinaan", text:"Senam kekuatan fisik prajurit bahasa dilanjutkan sarapan nutrisi pagi bersama." },
+      { time:"07:30 - 11:30", title:"Jelajah Bahasa Pos-ke-Pos", text:"Penyisiran lintasan hutan Mandalawangi, menghadapi ujian kepemimpinan." },
+      { time:"11:30 - 13:00", title:"ISHOMA Lapangan", text:"Makan siang bersama sistem kumpul wadah regu untuk merawat solidaritas." },
+      { time:"13:00 - 15:30", title:"Penampilan Al Karomi", text:"Uji kecerdasan argumentasi linguistik dalam perang kata di bawah pohon." },
+      { time:"15:30 - 17:00", title:"Evaluasi Kedisiplinan", text:"Pemeriksaan catatan pelanggaran tata tertib harian." }
+    ],
+    Rabu: [
+      { time:"06:00 - 07:30", title:"Pembinaan Jasmani Rohani", text:"Kultum fajar, peregangan otot, dilanjutkan pemeriksaan kelayakan kerapian." },
+      { time:"07:30 - 11:30", title:"Workshop Teater & Khat Arab", text:"Penulisan indah huruf hijaiyah dan pembagian peran skenario panggung." },
+      { time:"11:30 - 13:00", title:"ISHOMA Berjamaah", text:"Sholat dzuhur berjamaah dan ramah tamah bersama jajaran dosen pembina." },
+      { time:"13:00 - 16:00", title:"Pentas Seni Budaya", text:"Panggung unjuk bakat, kreasi tari gurun pasir, nasyid kolosal, dsb." },
+      { time:"16:00 - 17:30", title:"Gladian Bersih Malam Puncak", text:"Penataan barisan, persiapan api unggun, dan latihan gladi resik." }
+    ],
+    Kamis: [
+      { time:"07:00 - 08:30", title:"Apel Pagi & Konsolidasi", text:"Konsolidasi kelengkapan berkas kepesertaan sebelum upacara." },
+      { time:"08:30 - 11:30", title:"Sidang Evaluasi & Kelulusan", text:"Pembacaan rapor kedisiplinan dan pemberian anugerah regu terbaik." },
+      { time:"11:30 - 13:00", title:"ISHOMA Akbar & Syukuran", text:"Syukuran tumpengan bersama sebagai simbol kesuksesan menembus batas." },
+      { time:"13:00 - 15:30", title:"Upacara Inaugurasi", text:"Upacara khidmat penutupan, pelepasan slayer tanda perjuangan." },
+      { time:"15:30 - 17:00", title:"Mobilisasi Kepulangan", text:"Pembersihan total buper dari sisa sampah logistik dan pemulangan." }
+    ]
+  },
+  medparts: ["HMDS Sastra Arab", "DMF FA", "BEM UM", "BEM FA", "HMD Sastra Jerman"],
+  sponsors: ["Kahf", "Aice", "Rezzen Bakery", "Kopi Kapal Api", "Indomie", "Bank Mandiri"]
+};
+
+/* =============== NAV: scroll shadow + mobile menu + active link =============== */
+const siteNav = document.getElementById('siteNav');
+window.addEventListener('scroll', () => {
+  siteNav.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-500' +
+    (window.scrollY > 40 ? ' bg-deep/85 backdrop-blur-md border-b border-line/50' : '');
+}, { passive: true });
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('hidden');
+  requestAnimationFrame(() => mobileMenu.classList.toggle('open'));
+});
+document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  setTimeout(() => mobileMenu.classList.add('hidden'), 200);
+}));
+
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = [...navLinks].map(l => document.querySelector(l.getAttribute('href')));
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active-link'));
+      const match = [...navLinks].find(l => l.getAttribute('href') === '#' + entry.target.id);
+      if (match) match.classList.add('active-link');
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => s && navObserver.observe(s));
+
+/* =============== COUNTDOWN =============== */
+function startCountdown() {
+  const target = new Date(CONFIG.countdownTarget).getTime();
+  function tick() {
+    const dist = target - Date.now();
+    const els = { d: document.getElementById('cdDays'), h: document.getElementById('cdHours'), m: document.getElementById('cdMins'), s: document.getElementById('cdSecs') };
+    if (dist < 0) { Object.values(els).forEach(el => el.textContent = "00"); return; }
+    els.d.textContent = String(Math.floor(dist / 864e5)).padStart(2,'0');
+    els.h.textContent = String(Math.floor((dist % 864e5) / 36e5)).padStart(2,'0');
+    els.m.textContent = String(Math.floor((dist % 36e5) / 6e4)).padStart(2,'0');
+    els.s.textContent = String(Math.floor((dist % 6e4) / 1e3)).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+}
+startCountdown();
+
+/* =============== FILOSOFI ============= */
+const filoContainer = document.getElementById('filosofiButtons');
+const logoWrapper = document.getElementById('logoWrapper');
+const logoIcon = document.getElementById('logoIcon');
+CONFIG.filosofi.forEach((item, idx) => {
+  const btn = document.createElement('button');
+  btn.className = "btn-press px-4 py-2 border border-line rounded-full bg-panel text-sand hover:text-gold hover:border-gold font-mono text-[10px] uppercase tracking-wider transition-all";
+  btn.textContent = item.label;
+  btn.onclick = () => {
+    document.getElementById('filoTitle').textContent = item.title;
+    document.getElementById('filoText').textContent = item.text;
+    logoIcon.className = `fa-solid ${item.icon} text-5xl text-gold`;
+    logoWrapper.style.boxShadow = `0 0 32px ${item.glow}`;
+    logoWrapper.style.borderColor = item.border;
+    logoWrapper.style.transform = 'scale(1.06)';
+    setTimeout(() => logoWrapper.style.transform = '', 300);
+  };
+  filoContainer.appendChild(btn);
+  if (idx === 0) btn.click();
+});
+
+/* =============== DRESSCODE TABS ============= */
+const dressGrid = document.getElementById('dressGrid');
+function renderDress(day) {
+  dressGrid.innerHTML = '';
+  CONFIG.dresscodes[day].forEach(item => {
+    const card = document.createElement('div');
+    card.className = "glass-panel card-hover rounded-2xl p-5 reveal in";
+    card.innerHTML = `
+      <div class="w-10 h-10 rounded-lg bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-3"><i class="fa-solid ${item.icon}"></i></div>
+      <span class="font-mono text-[9px] text-sand uppercase tracking-widest">${item.part}</span>
+      <h4 class="font-display font-bold text-white mt-1 mb-2">${item.name}</h4>
+      <p class="text-sand text-sm leading-relaxed">${item.desc}</p>`;
+    dressGrid.appendChild(card);
+  });
+}
+document.getElementById('dressDaySelector').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn'); if (!btn) return;
+  document.querySelectorAll('#dressDaySelector .tab-btn').forEach(b => b.classList.remove('active-tab'));
+  btn.classList.add('active-tab');
+  renderDress(btn.dataset.day);
+});
+renderDress('Senin');
+
+/* =============== LOGISTIK CHECKLIST ============= */
+const logisticStore = {};
+function renderLogistik() {
+  const pribadiEl = document.getElementById('logistikPribadi');
+  const kelompokEl = document.getElementById('logistikKelompok');
+  pribadiEl.innerHTML = ''; kelompokEl.innerHTML = '';
+
+  const buildItem = (item) => {
+    const saved = localStorage.getItem(`peta2026_${item.id}`) === 'true';
+    const row = document.createElement('label');
+    row.className = "flex items-start gap-3 glass-panel rounded-xl p-3.5 cursor-pointer hover:border-gold/40 transition-colors";
+    row.innerHTML = `
+      <input type="checkbox" class="mt-1 w-4 h-4 accent-[#f2b05e]" ${saved ? 'checked' : ''} data-id="${item.id}">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-semibold text-white text-sm">${item.name}</span>
+          <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-crimson/20 border border-crimson/40 text-ivory uppercase">${item.tag}</span>
+        </div>
+        <p class="text-sand text-xs mt-0.5">${item.desc}</p>
+      </div>`;
+    row.querySelector('input').addEventListener('change', (e) => {
+      localStorage.setItem(`peta2026_${item.id}`, e.target.checked);
+      updateLogisticProgress();
+    });
+    return row;
+  };
+
+  CONFIG.logistik.pribadi.forEach(i => pribadiEl.appendChild(buildItem(i)));
+  CONFIG.logistik.kelompok.forEach(i => kelompokEl.appendChild(buildItem(i)));
+  updateLogisticProgress();
+}
+function updateLogisticProgress() {
+  const all = [...CONFIG.logistik.pribadi, ...CONFIG.logistik.kelompok];
+  const done = all.filter(i => localStorage.getItem(`peta2026_${i.id}`) === 'true').length;
+  const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+  document.getElementById('logisticPercent').textContent = pct + '%';
+  document.getElementById('logisticRatio').textContent = `${done} / ${all.length} Terpenuhi`;
+  const circumference = 213.6;
+  document.getElementById('logisticRing').style.strokeDashoffset = circumference - (pct/100) * circumference;
+}
+renderLogistik();
+
+/* =============== RULES GRID ============= */
+const rulesGrid = document.getElementById('rulesGrid');
+CONFIG.rules.forEach(rule => {
+  const card = document.createElement('div');
+  card.className = "glass-panel card-hover rounded-2xl p-5 reveal in";
+  card.innerHTML = `
+    <div class="flex items-center justify-between mb-3">
+      <span class="font-mono text-[8px] bg-crimson/20 border border-crimson/50 text-ivory px-2 py-0.5 rounded uppercase font-bold">${rule.tag}</span>
+      <i class="fa-solid ${rule.icon} text-crimson"></i>
+    </div>
+    <h4 class="font-display font-bold text-white mb-1.5">${rule.title}</h4>
+    <p class="text-sand text-sm leading-relaxed">${rule.text}</p>`;
+  rulesGrid.appendChild(card);
+});
+
+/* =============== RUNDOWN TABS ============= */
+function renderRundown(day) {
+  const el = document.getElementById('rundownTimeline');
+  el.innerHTML = '';
+  CONFIG.rundowns[day].forEach(item => {
+    const node = document.createElement('div');
+    node.className = "relative pb-2 reveal in";
+    node.innerHTML = `
+      <div class="absolute -left-[38px] top-1 w-3 h-3 rounded-full bg-gold border-2 border-deep shadow-[0_0_8px_rgba(242,176,94,.8)]"></div>
+      <span class="font-mono text-[10px] text-gold bg-panel2 border border-line px-2 py-1 rounded font-bold">${item.time}</span>
+      <h4 class="font-display font-bold text-white mt-2">${item.title}</h4>
+      <p class="text-sand text-sm mt-1 leading-relaxed">${item.text}</p>`;
+    el.appendChild(node);
+  });
+}
+document.getElementById('rundownDaySelector').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn'); if (!btn) return;
+  document.querySelectorAll('#rundownDaySelector .tab-btn').forEach(b => b.classList.remove('active-tab'));
+  btn.classList.add('active-tab');
+  renderRundown(btn.dataset.day);
+});
+renderRundown('Senin');
+
+/* =============== MITRA MARQUEE ============= */
+function fillMarquee(elId, list) {
+  const el = document.getElementById(elId);
+  const build = () => list.map(name => `
+    <div class="flex-shrink-0 px-6 py-4 glass-panel rounded-xl flex items-center justify-center min-w-[180px]">
+      <span class="font-display font-bold text-sm tracking-wider text-sand uppercase whitespace-nowrap">${name}</span>
+    </div>`).join('');
+  el.innerHTML = build() + build();
+}
+fillMarquee('marqueeMed', CONFIG.medparts);
+fillMarquee('marqueeSponsor', CONFIG.sponsors);
+
+/* =============== SCROLL REVEAL ============= */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in'); revealObserver.unobserve(entry.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+
+/* =============== HERO ORB PARALLAX ============= */
+const orbs = [document.getElementById('orb1'), document.getElementById('orb2'), document.getElementById('orb3')];
+window.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5);
+  const y = (e.clientY / window.innerHeight - 0.5);
+  orbs.forEach((orb, i) => {
+    const strength = (i + 1) * 18;
+    orb.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
+  });
+}, { passive: true });
+
+/* =============== AMBIENT PARTICLE CANVAS (stars + drifting embers) ============= */
+(function () {
+  const canvas = document.getElementById('atmosphereCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = document.documentElement.scrollHeight;
+  }
+  function initParticles() {
+    const count = Math.min(120, Math.floor((w * h) / 22000));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.4 + 0.3,
+      speed: Math.random() * 0.25 + 0.05,
+      drift: (Math.random() - 0.5) * 0.15,
+      alpha: Math.random() * 0.5 + 0.2,
+      hue: Math.random() > 0.85 ? 'crimson' : 'gold'
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.hue === 'gold' ? `rgba(242,176,94,${p.alpha})` : `rgba(184,46,28,${p.alpha})`;
+      ctx.fill();
+      p.y -= p.speed;
+      p.x += p.drift;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+    });
+    requestAnimationFrame(draw);
+  }
+  resize(); initParticles(); draw();
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+})();
+
+/* =============== GLOBAL BUTTON PRESS: RIPPLE + POP ============= */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('.btn-press, .tab-btn');
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  const size = Math.max(rect.width, rect.height) * 1.2;
+  ripple.className = 'ripple-el';
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+  ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+  el.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove());
+});
+
+/* =============== PETA LOKASI INTERAKTIF (Leaflet) ============= */
+const LOKASI_LATLNG = [-6.7865, 107.0043];
+let petaMap, darkLayer, satLayer, buperMarker;
+
+function initPetaMap() {
+  petaMap = L.map('petaMap', { zoomControl: false, attributionControl: false, scrollWheelZoom: false })
+    .setView(LOKASI_LATLNG, 13);
+
+  darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(petaMap);
+  satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 });
+
+  const pinIcon = L.divIcon({
+    html: '<div class="map-pin"><i class="fa-solid fa-tent"></i></div>',
+    className: '', iconSize: [34, 34], iconAnchor: [17, 30]
+  });
+
+  buperMarker = L.marker(LOKASI_LATLNG, { icon: pinIcon }).addTo(petaMap)
+    .bindPopup('<b>Bumi Perkemahan Mandalawangi</b><br>Zona Pangkalan Utama · PETA 2026');
+
+  petaMap.on('click', () => petaMap.scrollWheelZoom.enable());
+}
+initPetaMap();
+
+document.getElementById('mapStyleToggle').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn'); if (!btn) return;
+  document.querySelectorAll('#mapStyleToggle .tab-btn').forEach(b => b.classList.remove('active-tab'));
+  btn.classList.add('active-tab');
+  if (btn.dataset.style === 'sat') { petaMap.removeLayer(darkLayer); satLayer.addTo(petaMap); }
+  else { petaMap.removeLayer(satLayer); darkLayer.addTo(petaMap); }
+});
+
+document.getElementById('btnFlyTo').addEventListener('click', () => {
+  petaMap.flyTo(LOKASI_LATLNG, 15, { duration: 1.3 });
+  setTimeout(() => buperMarker.openPopup(), 1200);
+});
+document.getElementById('btnZoomIn').addEventListener('click', () => petaMap.zoomIn());
+document.getElementById('btnZoomOut').addEventListener('click', () => petaMap.zoomOut());
+
+/* =============== RADAR "LACAK TITIK KUMPUL" INTERAKSI ============= */
+const btnLacak = document.getElementById('btnLacak');
+const radarSweepEl = document.getElementById('radarSweepEl');
+const radarStatus = document.getElementById('radarStatus');
+const lacakIcon = document.getElementById('lacakIcon');
+const lacakLabel = document.getElementById('lacakLabel');
+
+btnLacak.addEventListener('click', () => {
+  if (btnLacak.disabled) return;
+  btnLacak.disabled = true;
+  radarSweepEl.classList.add('radar-fast');
+  radarStatus.classList.add('radar-locking');
+  radarStatus.textContent = 'Mengunci Sinyal...';
+  lacakIcon.className = 'fa-solid fa-spinner fa-spin';
+  lacakLabel.textContent = 'Memproses...';
+
+  setTimeout(() => {
+    radarSweepEl.classList.remove('radar-fast');
+    radarStatus.classList.remove('radar-locking');
+    radarStatus.textContent = 'Titik Terkunci!';
+    lacakIcon.className = 'fa-solid fa-check pop-in';
+    lacakLabel.textContent = 'Sinyal Ditemukan';
+
+    petaMap.flyTo(LOKASI_LATLNG, 15, { duration: 1.3 });
+    setTimeout(() => buperMarker.openPopup(), 1200);
+
+    setTimeout(() => {
+      radarStatus.textContent = 'Sweeping Data...';
+      lacakIcon.className = 'fa-solid fa-satellite-dish';
+      lacakLabel.textContent = 'Lacak Titik Kumpul';
+      btnLacak.disabled = false;
+    }, 2800);
+  }, 1400);
+});
+
+/* =============== SALIN KOORDINAT ============= */
+const btnCopyCoord = document.getElementById('btnCopyCoord');
+const copyIcon = document.getElementById('copyIcon');
+btnCopyCoord.addEventListener('click', () => {
+  const text = `6°47'11.4"S 107°00'15.5"E`;
+  navigator.clipboard?.writeText(text).catch(() => {});
+  copyIcon.className = 'fa-solid fa-check check-spin';
+  copyIcon.style.color = '#f2b05e';
+  setTimeout(() => {
+    copyIcon.className = 'fa-solid fa-copy';
+    copyIcon.style.color = '';
+  }, 1500);
+});
+
+/* =============== SCROLL PROGRESS BAR + BACK TO TOP ============= */
+const scrollProgress = document.getElementById('scrollProgress');
+const backToTop = document.getElementById('backToTop');
+const backToTopRing = document.getElementById('backToTopRing');
+const RING_LEN = 144.5;
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrollable = h.scrollHeight - h.clientHeight;
+  const pct = scrollable > 0 ? (h.scrollTop / scrollable) * 100 : 0;
+  scrollProgress.style.width = pct + '%';
+  backToTopRing.style.strokeDashoffset = RING_LEN - (pct / 100) * RING_LEN;
+  backToTop.classList.toggle('show', h.scrollTop > 500);
+}, { passive: true });
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* =============== CURSOR SPOTLIGHT (eased follow) ============= */
+const cursorGlow = document.getElementById('cursorGlow');
+let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, glowX = mouseX, glowY = mouseY;
+window.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
+(function animateGlow() {
+  glowX += (mouseX - glowX) * 0.12;
+  glowY += (mouseY - glowY) * 0.12;
+  cursorGlow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animateGlow);
+})();
+
+/* =============== 3D TILT ON CARDS (desktop only) ============= */
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.card-hover');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `translateY(-6px) perspective(700px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg)`;
+  }, { passive: true });
+  document.addEventListener('mouseout', (e) => {
+    const card = e.target.closest('.card-hover');
+    if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
+  }, { passive: true });
+
+  /* =============== MAGNETIC BUTTONS ============= */
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.25;
+      const y = (e.clientY - r.top - r.height / 2) * 0.35;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+}
+
+/* =============== HERO TITLE MICRO PARALLAX ============= */
+const heroTitleWrap = document.getElementById('heroTitleWrap');
+if (heroTitleWrap) {
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 10;
+    const y = (e.clientY / window.innerHeight - 0.5) * 6;
+    heroTitleWrap.style.transform = `translate(${x}px, ${y}px)`;
+  }, { passive: true });
+}
+
+/* =============== COUNTDOWN DIGIT PULSE ============= */
+(function () {
+  const ids = ['cdDays', 'cdHours', 'cdMins', 'cdSecs'];
+  const prev = {};
+  const check = () => {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (prev[id] !== undefined && prev[id] !== el.textContent) {
+        el.classList.remove('cd-pulse'); void el.offsetWidth; el.classList.add('cd-pulse');
+      }
+      prev[id] = el.textContent;
+    });
+    setTimeout(check, 900);
+  };
+  check();
+})();
+</script>
+</body>
+</html>
